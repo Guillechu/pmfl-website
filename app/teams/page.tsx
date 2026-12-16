@@ -37,7 +37,7 @@ export default async function TeamsPage() {
   }
 
   return (
-    <div className="container-page py-12">
+    <div className="container-page public-page teams-page">
       <header className="mb-8">
         <p className="text-xs uppercase tracking-widest text-brand-gold-700 dark:text-brand-gold-300">
           Liga
@@ -46,7 +46,7 @@ export default async function TeamsPage() {
           Equipos
         </h1>
         <p className="mt-2 text-brand-navy/70 dark:text-white/70 max-w-2xl">
-          Los equipos de la PMFL representan el talento, la pasión y la competitividad del fútbol americano en Panamá.
+          Consulta la plantilla, los resultados y el cuerpo técnico de cada equipo.
         </p>
       </header>
 

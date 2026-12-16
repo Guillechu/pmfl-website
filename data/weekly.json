@@ -1,5 +1,13 @@
 {
   "portada": {
+    "final": {
+      "champion": "Raptors",
+      "opponent": "Tigers",
+      "score": [28, 18],
+      "date": "31 oct 2026",
+      "venue": "Estadio Emilio Royo",
+      "video": "https://www.youtube.com/watch?v=UdnjHT-SmWo"
+    },
     "image": "/media/campeones-raptors-2026.jpg",
     "alt": "Raptors, campeones de la temporada 2026 de la PMFL: ganaron la Gran Final 28-18 a Tigers en el Estadio Emilio Royo",
     "eyebrow": "Gran Final 2026",

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import StatsTable, { type ColumnDef } from "@/components/StatsTable";
 import PlayerAvatar from "@/components/PlayerAvatar";
@@ -35,10 +36,12 @@ export interface RosterRow {
 }
 
 export default function TeamRosterTable({ roster }: { roster: RosterRow[] }) {
-  // La posición se oculta si nadie la tiene: es un dato accesorio. La
-  // estatura y el peso se muestran siempre, aunque el equipo entero esté
-  // sin rellenar, porque así se ve dónde falta en vez de desaparecer la
-  // columna y parecer que el dato no existe en el sitio.
+  const [filter, setFilter] = useState("");
+  const [pos, setPos] = useState("");
+  const normalize = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const positions = Array.from(new Set(roster.map(p => p.position).filter(Boolean))).sort();
+  const rows = roster.filter(p => (!pos || p.position === pos) &&
+    normalize(p.name + " " + p.number).includes(normalize(filter.trim())));
   const hasPosition = roster.some((p) => Boolean(p.position));
 
   const rosterCols: ColumnDef<RosterRow>[] = [
@@ -123,7 +126,7 @@ export default function TeamRosterTable({ roster }: { roster: RosterRow[] }) {
     });
   }
 
-  rosterCols.push({
+  if (roster.some(p => p.height)) rosterCols.push({
     key: "height",
     label: "Estatura",
     align: "center",
@@ -135,7 +138,7 @@ export default function TeamRosterTable({ roster }: { roster: RosterRow[] }) {
     render: (player) => player.height || "—",
   });
 
-  rosterCols.push({
+  if (roster.some(p => p.weight)) rosterCols.push({
     key: "weight",
     label: "Peso",
     align: "center",
@@ -145,11 +148,20 @@ export default function TeamRosterTable({ roster }: { roster: RosterRow[] }) {
   });
 
   return (
+    <>
+      <div className="roster-filter">
+        <input type="search" value={filter} onChange={e => setFilter(e.target.value)} placeholder="Nombre o número" aria-label="Nombre o número" />
+        {hasPosition && <select value={pos} onChange={e => setPos(e.target.value)} aria-label="Posición">
+          <option value="">Posiciones</option>
+          {positions.map(p => <option key={p} value={p}>{p}</option>)}
+        </select>}
+      </div>
     <StatsTable
       columns={rosterCols}
-      rows={roster}
+      rows={rows}
       initialSort={{ key: "number", dir: "asc" }}
-      emptyText="El roster oficial de este equipo se publicará próximamente."
+      emptyText={roster.length ? "No hay jugadores con esos filtros." : "La plantilla estará disponible pronto."}
     />
+    </>
   );
 }

@@ -2,7 +2,10 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { teams, getTeam, getTeamRoster, schedule, teamByName } from "@/lib/data";
 import TeamMark from "@/components/TeamMark";
-import MatchCard from "@/components/MatchCard";
+import { clubAccent, clubBase } from "@/lib/identity";
+import { withFinalOrder } from "@/lib/final-standings";
+import { weekLabel } from "@/lib/match";
+import { formatGameDate } from "@/lib/utils";
 import TeamRosterTable, { type RosterRow } from "@/components/TeamRosterTable";
 import { InstagramIcon } from "@/components/SocialIcons";
 import { getClubRosterByName, getMatches, getStandings } from "@/lib/cloob";
@@ -134,76 +137,79 @@ export default async function TeamDetailPage({
   const teamGames =
     cloobTeamGames.length > 0 ? cloobTeamGames : localTeamGames;
 
+
+  const title = withFinalOrder(standings).find(row => teamByName(row.name)?.id === team.id)?.titulo;
+  const leader = !!fila && fila.pf > 0 && fila.pf === Math.max(...standings.map(s => s.pf));
+  const orderedGames = [...teamGames].sort((a,b) => {
+    if ((a.state === "final") !== (b.state === "final")) return a.state === "final" ? 1 : -1;
+    const diff = (a.date?.getTime() ?? 0) - (b.date?.getTime() ?? 0);
+    return a.state === "final" ? -diff : diff;
+  });
   return (
-    <div className="container-page py-10">
-      <Link
-        href="/teams"
-        className="text-sm text-brand-gold-700 dark:text-brand-gold-300 hover:text-brand-gold-700 hover:dark:text-brand-gold-500"
-      >
-        ← Todos los equipos
-      </Link>
-
-      {/* El fondo iba en un style en línea con team.primaryColor, que
-          ningún equipo tiene definido: salía "linear-gradient(135deg,
-          undefined 0%, …)", CSS inválido que el navegador descartaba. La
-          cabecera llevaba sin fondo desde siempre y no se notaba porque
-          coincidía con el de la página. Ahora es un degradado real y con
-          una versión por tema. */}
-      <header className="relative mt-4 overflow-hidden rounded-2xl border border-brand-navy/10 bg-gradient-to-br from-white via-white to-brand-navy/[0.06] p-6 shadow-card md:p-10 dark:border-white/10 dark:from-brand-navy-700 dark:via-brand-navy-800 dark:to-brand-navy-900 dark:shadow-cardDark">
-        <div className="flex flex-col md:flex-row items-center gap-10">
-          <TeamMark
-            team={team}
-            className="h-20 w-20 md:h-20 md:w-20 shrink-0 scale-[1.4] object-contain"
-          />
-
-          <div className="min-w-0 text-center md:text-left">
-            <h1 className="h-display text-4xl md:text-6xl text-brand-navy dark:text-white leading-tight">
-              {team.name}
-            </h1>
-
-            <p className="text-brand-navy/70 dark:text-white/75 mt-2 text-lg">
-              {team.city}
-            </p>
-
+    <>
+      <header className="club-banner" style={{backgroundColor: clubBase(team.id)}}>
+        <div className="container-page club-head">
+          <TeamMark team={team} className="club-mark" />
+          <div className="club-title">
+            <p>{team.city}{title && "   /   " + title}</p>
+            <h1>{team.name}</h1>
+            {leader && <div>Líder en puntos de la temporada regular.</div>}
             {team.instagram && (
-              <a
-                href={team.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-sm text-white/85 transition-colors hover:border-white/50 hover:text-white"
-                aria-label={`Instagram de ${team.name}`}
-              >
-                <InstagramIcon className="h-4 w-4" />
-                Instagram
+              <a href={team.instagram} target="_blank" rel="noopener noreferrer" aria-label={"Instagram de " + team.name}>
+                <InstagramIcon className="w-4 h-4" /> Instagram
               </a>
             )}
           </div>
-        </div>
-
-        <p className="mt-6 max-w-3xl text-brand-navy/80 dark:text-white/85">
-          {team.description}
-        </p>
-
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <Stat label="Record" value={record} />
-
-          <Stat label="Puntos a favor" value={puntosFavor} />
-
-          <Stat label="Puntos en contra" value={puntosContra} />
+          <div className="club-totals" style={{borderColor: clubAccent(team.id)}}>
+            <p>Temporada regular</p>
+            <dl>
+              <div><dt>Récord</dt><dd>{record}</dd></div>
+              <div><dt>A favor</dt><dd>{puntosFavor}</dd></div>
+              <div><dt>En contra</dt><dd>{puntosContra}</dd></div>
+            </dl>
+          </div>
         </div>
       </header>
-
-      {/* min-w-0 en las dos columnas: sin él, los hijos de un grid tienen
-          min-width:auto y se niegan a encoger por debajo de su contenido.
-          La tabla del roster mide 520 px de mínimo, así que en el móvil
-          estiraba la columna —y con ella Club Info, que comparte pista al
-          apilarse— más allá de la pantalla, y había que alejar el zoom
-          para leer la página. Ahora la tabla se desplaza dentro de su
-          tarjeta y el resto encaja. */}
-      <section className="mt-8 grid gap-6 lg:grid-cols-[1fr_2fr]">
-        <aside className="card min-w-0 p-6 text-sm">
-          <h2 className="h-display text-xl text-brand-navy dark:text-white">Club Info</h2>
-
+      <div className="container-page">
+        <nav className="club-nav" aria-label="Secciones del equipo">
+          <Link href="/teams">← Equipos</Link>
+          <a href="#plantilla">Plantilla</a><a href="#partidos">Partidos</a><a href="#club">Club</a>
+        </nav>
+        <div className="club-grid">
+          <section id="plantilla">
+            <h2 className="h-display">Plantilla</h2>
+            <TeamRosterTable roster={roster} />
+          </section>
+          <div>
+            <section id="partidos">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="h-display">Partidos</h2>
+                <Link className="text-sm font-semibold" href="/schedule">Calendario →</Link>
+              </div>
+              {!teamGames.length && <p className="mt-5">El calendario estará disponible pronto.</p>}
+              {orderedGames.map(g => {
+                const isHome = (g.home.team?.id ?? slugify(g.home.name)) === team.id;
+                const [side, rival] = isHome ? [g.home, g.away] : [g.away, g.home];
+                const final = g.state === "final";
+                const played = g.state !== "scheduled" && !g.forfeit && side.score != null && rival.score != null;
+                const result = !final || !played ? "" : side.score === rival.score ? "E" : Number(side.score) > Number(rival.score) ? "G" : "P";
+                const name = rival.team?.name ?? rival.name;
+                return (
+                  <article key={g.id} className="club-game">
+                    <div><span>{weekLabel(g)} · {isHome ? "Casa" : "Visita"}</span>
+                      <b>{rival.team ? <Link href={"/teams/" + rival.team.id}>{name}</Link> : name}</b>
+                      <small>{[g.date && formatGameDate(g.date.toISOString()), g.venue].filter(Boolean).join(" · ")}</small>
+                    </div>
+                    <strong>{g.forfeit ? "Forfeit" : played ? <>{side.score} – {rival.score}</> : final ? "Final" : "Por jugar"}</strong>
+                    {result && <span data-result={result} aria-label={result === "G" ? "Ganado" : result === "P" ? "Perdido" : "Empate"}>{result}</span>}
+                    {g.state === "live" && <span className="text-xs font-bold">En vivo</span>}
+                  </article>
+                );
+              })}
+            </section>
+            <section id="club" className="mt-10 text-sm">
+              <h2 className="h-display">Club</h2>
+              <p className="mt-4">{team.description}</p>
           <h3 className="mt-4 text-xs font-semibold uppercase tracking-widest text-brand-gold-700 dark:text-brand-gold-300">
             Directivos
           </h3>
@@ -246,57 +252,11 @@ export default async function TeamDetailPage({
           <div className="mt-2 space-y-2">
             <Row label="Ciudad" value={team.city} />
           </div>
-        </aside>
-
-        <div className="min-w-0">
-          <div className="mb-3">
-            <h2 className="h-display text-xl text-brand-navy dark:text-white">
-              Roster
-            </h2>
+            </section>
           </div>
-
-          <TeamRosterTable roster={roster} />
         </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="h-display text-xl text-brand-navy dark:text-white mb-3">
-          Calendario del equipo
-        </h2>
-
-        {teamGames.length === 0 ? (
-          <div className="card p-8 text-center text-brand-navy/60 dark:text-white/60">
-            El calendario de {team.name} estará disponible pronto.
-          </div>
-        ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {teamGames.map((g) => (
-              <MatchCard key={g.id} game={g} />
-            ))}
-          </div>
-        )}
-      </section>
-    </div>
-  );
-}
-
-function Stat({
-  label,
-  value,
-}: {
-  label: string;
-  value: number | string;
-}) {
-  return (
-    <div className="rounded-lg bg-brand-navy/[0.05] dark:bg-black/30 border border-white/10 px-4 py-3 backdrop-blur-sm">
-      <div className="text-[10px] uppercase tracking-widest text-brand-navy/60 dark:text-white/60">
-        {label}
       </div>
-
-      <div className="font-display text-2xl text-brand-navy dark:text-white tabular-nums">
-        {value}
-      </div>
-    </div>
+    </>
   );
 }
 

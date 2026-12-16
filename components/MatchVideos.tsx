@@ -105,10 +105,10 @@ function YearBlock({ data, open }: { data: VideoYear; open: boolean }) {
 
       {expanded && (
         <div className="space-y-2 border-t border-brand-navy/10 dark:border-white/10 p-4">
-          {data.groups.map((group) => {
+          {[...data.groups].reverse().map((group) => {
             const isOpen = openGroups.has(group.label);
             return (
-              <div key={group.label} className="rounded-lg bg-white dark:bg-white/[0.02]">
+              <div key={group.label} className="border-t border-brand-navy/10 dark:border-white/10">
                 <button
                   onClick={() => toggleGroup(group.label)}
                   aria-expanded={isOpen}
@@ -132,7 +132,7 @@ function YearBlock({ data, open }: { data: VideoYear; open: boolean }) {
                 </button>
 
                 {isOpen && (
-                  <div className="grid gap-4 p-4 pt-0 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className={cn("grid gap-4 p-4 pt-0", group.videos.length > 1 ? "sm:grid-cols-2 lg:grid-cols-3" : "max-w-3xl")}>
                     {group.videos.map((v) => (
                       <VideoCard key={v.id} video={v} />
                     ))}

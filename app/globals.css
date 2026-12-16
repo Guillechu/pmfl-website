@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -49,18 +49,13 @@ body {
   }
 
   .card {
-    @apply rounded-xl border border-brand-navy/10 bg-white shadow-card
-      dark:border-white/10 dark:bg-white/[0.03] dark:backdrop-blur-sm dark:shadow-cardDark;
+    @apply rounded-sm border border-brand-navy/10 bg-white dark:border-white/10 dark:bg-white/[0.03];
   }
-
   .card-hover {
-    @apply transition-all duration-200
-      hover:border-brand-gold-600/50 hover:shadow-glow
-      dark:hover:border-brand-gold/40 dark:hover:bg-white/[0.06] dark:hover:shadow-glowDark;
+    @apply transition-colors hover:border-brand-navy/30 dark:hover:border-white/40;
   }
-
   .pill {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+    @apply inline-flex items-center gap-1 rounded-sm px-2.5 py-0.5 text-xs font-medium;
   }
 
   .btn {

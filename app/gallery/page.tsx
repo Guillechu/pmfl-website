@@ -41,7 +41,7 @@ export default async function GalleryPage() {
   const total = albums.reduce((n, a) => n + a.photos.length, 0);
 
   return (
-    <div className="container-page py-12">
+    <div className="container-page public-page gallery-page">
       <header className="mb-8">
         <p className="text-xs uppercase tracking-widest text-brand-gold-700 dark:text-brand-gold-300">
           Visuales

@@ -62,7 +62,7 @@ export default function ContactPage() {
   );
 
   return (
-    <div className="container-page py-12">
+    <div className="container-page public-page contact-page">
       <header className="mb-8">
         <p className="text-xs uppercase tracking-widest text-brand-gold-700 dark:text-brand-gold-300">
           Contáctanos

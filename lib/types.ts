@@ -279,6 +279,15 @@ export interface PlayoffsData {
  * presentación viene directamente "Lo último".
  */
 export interface PortadaPanel {
+  /** El diseño dividido solo se usa con arte preparado para recortar a la izquierda. */
+  final?: {
+    champion: string;
+    opponent: string;
+    score: [number, number];
+    date: string;
+    venue: string;
+    video: string;
+  };
   /** Arte apaisado 16:9 (1920x1080). */
   image: string;
   alt: string;

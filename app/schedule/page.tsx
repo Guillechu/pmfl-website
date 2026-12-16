@@ -32,7 +32,7 @@ export default async function SchedulePage() {
   const games = live ? withPlayoffs(cloob) : schedule.map(fromLocal);
 
   return (
-    <div className="container-page py-12">
+    <div className="container-page public-page schedule-page">
       <header className="mb-8">
         <div className="flex flex-wrap items-center gap-3">
           <p className="text-xs uppercase tracking-widest text-brand-gold-700 dark:text-brand-gold-300">

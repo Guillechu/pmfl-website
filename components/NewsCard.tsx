@@ -13,7 +13,7 @@ export default function NewsCard({ news }: { news: NewsPanel }) {
       href={news.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group grid overflow-hidden rounded-2xl border border-brand-navy/10 dark:border-white/10 transition-colors hover:border-brand-gold-600/50 hover:dark:border-brand-gold/40 md:grid-cols-[minmax(0,340px)_1fr]"
+      className="group grid overflow-hidden bg-white dark:bg-white/[.03] transition-colors hover:border-brand-gold-600/50 hover:dark:border-brand-gold/40 md:grid-cols-[minmax(0,340px)_1fr]"
     >
       <div className="relative aspect-video overflow-hidden md:aspect-auto">
         <img
@@ -25,7 +25,7 @@ export default function NewsCard({ news }: { news: NewsPanel }) {
 
       <div className="p-6">
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="rounded-full bg-brand-red px-3 py-1 font-semibold text-white">
+          <span className="rounded-sm bg-brand-red px-3 py-1 font-semibold text-white">
             NOTICIA
           </span>
           <span className="text-brand-navy/60 dark:text-white/60">{news.source}</span>

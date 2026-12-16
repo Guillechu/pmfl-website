@@ -6,6 +6,7 @@
 // (getPlayerProfile), que sí existe para todos, y se llega a ella desde
 // el roster de su equipo.
 
+import { clubAccent } from "@/lib/identity";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import PlayerAvatar from "@/components/PlayerAvatar";
@@ -131,7 +132,7 @@ export default async function PlayerPage({
         ← {team ? `Roster de ${team.name}` : "Todos los equipos"}
       </Link>
 
-      <header className="relative mt-4 overflow-hidden rounded-2xl border border-brand-navy/10 bg-gradient-to-br from-white via-white to-brand-navy/[0.06] p-6 shadow-card md:p-10 dark:border-white/10 dark:from-brand-navy-700 dark:via-brand-navy-800 dark:to-brand-navy-900 dark:shadow-cardDark">
+      <header className="player-banner dark mt-5 p-6 md:p-10" style={{borderColor: clubAccent(team?.id)}}>
         <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
           <PlayerAvatar
             src={photo}

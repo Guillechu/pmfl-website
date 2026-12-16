@@ -37,14 +37,9 @@ export default function TeamsBrowser({
 
   return (
     <>
-      <div className="card p-4 mb-6 flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
-        <div className="flex items-center gap-2">
-          <span className="text-sm font-semibold text-white bg-brand-red px-4 py-2 rounded-full">
-            Equipos
-          </span>
-        </div>
-
-        <input
+      <div className="browse-bar">
+        <span>{filtered.length} {filtered.length === 1 ? "equipo" : "equipos"}</span>
+        <input aria-label="Buscar equipos"
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Buscar equipos..."

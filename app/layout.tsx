@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ThemeToggle from "@/components/ThemeToggle";
+import "./league.css";
 
 export const metadata: Metadata = {
   title: "PMFL · Panama Major Football League",
   description:
     "Official home of the Panama Major Football League (PMFL). Teams, stats, schedule, highlights and more — sanctioned by the AFFP.",
-  metadataBase: new URL("https://pmflpanama.com"),
+  metadataBase: new URL("https://www.pmfl.com.pa"),
   openGraph: {
     title: "PMFL · Panama Major Football League",
     description: "Panama's premier American football league.",
@@ -36,10 +36,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <a className="skip" href="#contenido">Saltar al contenido</a>
         <Navbar />
-        <main className="min-h-[calc(100vh-200px)]">{children}</main>
+        <main id="contenido" className="min-h-[calc(100vh-200px)]">{children}</main>
         <Footer />
-        <ThemeToggle />
       </body>
     </html>
   );

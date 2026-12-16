@@ -2,41 +2,43 @@ import Link from "next/link";
 import Image from "next/image";
 import type { PortadaPanel } from "@/lib/types";
 
-/**
- * Portada del inicio: el arte del momento (playoffs, final) con su
- * titular. Va justo debajo de la presentación de la liga, que siempre es
- * lo primero, y antes de "Lo último". Se pone y se quita desde portada en
- * data/weekly.json.
- */
 export default function Portada({ data }: { data: PortadaPanel }) {
+  const match = data.final;
+  if (!match) {
+    return (
+      <section className="container-page py-6">
+        <Link href={data.url} className="block">
+          <Image src={data.image} alt={data.alt} width={1920} height={1080} sizes="100vw" className="w-full" />
+          <div className="mt-4 text-sm font-bold uppercase">{data.eyebrow}</div>
+          <h2 className="h-display text-3xl mt-1">{data.title}</h2>
+          <p className="my-3">{data.summary}</p>
+          <span className="font-semibold">{data.linkLabel} →</span>
+        </Link>
+      </section>
+    );
+  }
   return (
-    <Link
-      href={data.url}
-      className="group block overflow-hidden rounded-2xl border border-brand-navy/10 bg-white shadow-card transition-colors hover:border-brand-gold-600/50 dark:border-white/10 dark:bg-black/40 dark:shadow-cardDark dark:hover:border-brand-gold/40"
-    >
-      <Image
-        src={data.image}
-        alt={data.alt}
-        width={1920}
-        height={1080}
-        sizes="(min-width: 1280px) 1200px, 100vw"
-        className="h-auto w-full"
-      />
-      <div className="px-5 py-5 md:px-8 md:py-6">
-        <span className="inline-flex items-center rounded-full bg-brand-gold px-3 py-1 text-xs font-semibold text-brand-navy-900">
-          {data.eyebrow}
-        </span>
-        <h2 className="mt-3 h-display text-2xl leading-tight text-brand-navy transition-colors group-hover:text-brand-gold-700 dark:text-white group-hover:dark:text-brand-gold-300 md:text-4xl">
-          {data.title}
-        </h2>
-        <p className="mt-2 max-w-3xl text-sm text-brand-navy/70 dark:text-white/75 md:text-base">
-          {data.summary}
-        </p>
-        <span className="mt-4 inline-flex items-center gap-2 text-sm text-brand-gold-700 dark:text-brand-gold-300">
-          {data.linkLabel}
-          <span aria-hidden="true">→</span>
-        </span>
+    <section className="championship" aria-labelledby="champion">
+      <div className="champ-wrap">
+        <div className="champ-visual">
+          <Image src={data.image} alt={data.alt} width={1920} height={1080} sizes="(max-width: 800px) 180vw, 100vw" priority />
+        </div>
+        <div className="champ-panel">
+          <div className="champ-meta">Gran final <span>/</span> {match.date}</div>
+          <h2 id="champion">{match.champion} <span>Campeones</span></h2>
+          <div className="champ-score">
+            <span>{match.champion}</span><strong>{match.score[0]} <i>–</i> {match.score[1]}</strong>
+            <span>{match.opponent}</span><small>{match.venue}</small>
+          </div>
+          <div className="champ-links">
+            <a className="btn-primary" href={match.video} target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M1 1v14l12-7z" /></svg>
+              Ver la final
+            </a>
+            <Link href={data.url}>{data.linkLabel} →</Link>
+          </div>
+        </div>
       </div>
-    </Link>
+    </section>
   );
 }

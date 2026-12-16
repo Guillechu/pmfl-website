@@ -22,7 +22,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-24 border-t border-brand-navy/10 dark:border-white/10 bg-white/70 dark:bg-brand-navy-900/60">
+    <footer className="league-footer dark">
       <div className="container-page py-12 grid gap-10 md:grid-cols-4">
         
         {/* IZQUIERDA */}
@@ -63,9 +63,9 @@ export default function Footer() {
           <h4 className="h-display text-sm text-brand-navy dark:text-white mb-3">Explorar</h4>
           <ul className="space-y-2 text-sm text-brand-navy/70 dark:text-white/70">
             <li><Link href="/teams" className="hover:text-brand-navy hover:dark:text-white">Equipos</Link></li>
-            <li><Link href="/stats" className="hover:text-brand-navy hover:dark:text-white">Rankings y Stats</Link></li>
+            <li><Link href="/stats" className="hover:text-brand-navy hover:dark:text-white">Estadísticas</Link></li>
             <li><Link href="/schedule" className="hover:text-brand-navy hover:dark:text-white">Calendario</Link></li>
-            <li><Link href="/media" className="hover:text-brand-navy hover:dark:text-white">Media</Link></li>
+            <li><Link href="/media" className="hover:text-brand-navy hover:dark:text-white">Videos</Link></li>
             <li><Link href="/gallery" className="hover:text-brand-navy hover:dark:text-white">Galería</Link></li>
           </ul>
         </div>
@@ -74,6 +74,7 @@ export default function Footer() {
         <div>
           <h4 className="h-display text-sm text-brand-navy dark:text-white mb-3">Liga</h4>
           <ul className="space-y-2 text-sm text-brand-navy/70 dark:text-white/70">
+            <li><Link href="/about">Nosotros</Link></li>
             <li><Link href="/sponsors" className="hover:text-brand-navy hover:dark:text-white">Patrocinadores</Link></li>
             <li><Link href="/contact" className="hover:text-brand-navy hover:dark:text-white">Contacto</Link></li>
             {/* Acceso discreto para el equipo de fotografía (pide contraseña). */}

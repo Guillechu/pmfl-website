@@ -62,7 +62,7 @@ function LiveBadge() {
 
 function StandingsTable({ rows }: { rows: FinalStanding[] }) {
   return (
-    <div className="card overflow-hidden">
+    <div className="card overflow-hidden full-standings">
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="bg-white dark:bg-white/[0.04] text-xs uppercase tracking-wider text-brand-navy/60 dark:text-white/60">
@@ -104,7 +104,7 @@ function StandingsTable({ rows }: { rows: FinalStanding[] }) {
                       <TeamName name={t.name} />
                       {t.titulo && (
                         <span className="rounded-full bg-brand-gold-600/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-brand-gold-700 ring-1 ring-brand-gold-600/40 dark:bg-brand-gold/20 dark:text-brand-gold-300 dark:ring-brand-gold/40">
-                          {t.titulo === "Campeón" ? "🏆 " : ""}
+                          
                           {t.titulo}
                         </span>
                       )}
@@ -158,15 +158,15 @@ export default async function StatsPage() {
   }));
 
   return (
-    <div className="container-page py-12">
+    <div className="container-page public-page stats-page">
       <header className="mb-8">
         <div className="flex items-center gap-3">
           <p className="text-xs uppercase tracking-widest text-brand-gold-700 dark:text-brand-gold-300">
             Temporada · PMFL
           </p>
-          {hasData && <LiveBadge />}
+          {hasData && !isFinalStandings && <LiveBadge />}
         </div>
-        <h1 className="h-display text-4xl text-brand-navy dark:text-white md:text-5xl">Rankings y Stats</h1>
+        <h1 className="h-display text-4xl text-brand-navy dark:text-white md:text-5xl">Estadísticas</h1>
         <p className="mt-2 max-w-2xl text-brand-navy/70 dark:text-white/70">
           Clasificación, líderes de anotación y resultados oficiales,
           actualizados automáticamente.

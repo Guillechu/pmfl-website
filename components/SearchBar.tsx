@@ -138,7 +138,7 @@ export default function SearchBar({ className }: { className?: string }) {
           value={q}
           onChange={(e) => { setQ(e.target.value); setOpen(true); }}
           onFocus={() => setOpen(true)}
-          placeholder="Buscar equipos o jugadores…"
+          aria-label="Buscar equipos o jugadores" placeholder="Buscar equipos o jugadores…"
           className="w-full rounded-md bg-brand-navy/[0.04] dark:bg-white/5 border border-brand-navy/10 dark:border-white/10 pl-9 pr-3 py-2 text-sm text-brand-navy dark:text-white placeholder-brand-navy/40 dark:placeholder-white/40 outline-none focus:border-brand-gold/50 focus:bg-brand-navy/[0.07] focus:dark:bg-white/10 transition-colors"
         />
       </div>

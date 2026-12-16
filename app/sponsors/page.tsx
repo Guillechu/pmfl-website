@@ -85,23 +85,12 @@ export default async function SponsorsPage() {
   // listado estático si aún no se ha migrado ninguno.
   const sponsors = await getPublicSponsors(60);
   return (
-    <div className="container-page py-12">
-      <section className="relative mb-12 overflow-hidden rounded-2xl border border-brand-navy/10 dark:border-white/10 bg-gradient-to-br from-white dark:from-brand-navy-800 via-white dark:via-brand-navy-900 to-black p-8 md:p-12">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(212,175,55,0.18),transparent_45%)]" />
-        <div className="relative z-10 max-w-3xl">
-          <p className="text-xs uppercase tracking-widest text-brand-gold-700 dark:text-brand-gold-300">
-            Aliados oficiales
-          </p>
-          <h1 className="mt-3 h-display text-4xl leading-tight text-brand-navy dark:text-white md:text-6xl">
-            Patrocinadores PMFL 2026
-          </h1>
-          <p className="mt-4 text-base text-brand-navy/70 dark:text-white/75 md:text-lg">
-            Marcas que impulsan el crecimiento del fútbol americano en Panamá y
-            apoyan la evolución de la liga más explosiva del país.
-          </p>
-        </div>
-      </section>
-
+    <div className="container-page public-page sponsors-page">
+      <header className="mb-8">
+        <p className="text-xs uppercase tracking-widest">Aliados oficiales</p>
+        <h1 className="h-display text-4xl">Patrocinadores</h1>
+        <p>Estas marcas apoyan el fútbol americano en Panamá.</p>
+      </header>
       <SponsorCarousel sponsors={sponsors} className="mb-14" />
 
       <div className="space-y-14">

@@ -13,12 +13,7 @@ export default function SponsorCarousel({
   const loop = [...sponsors, ...sponsors];
 
   return (
-    <div className={cn("relative overflow-hidden", className)}>
-      {/* Fade lados */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-brand-navy-900 to-transparent z-10" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-brand-navy-900 to-transparent z-10" />
-
-      {/* Carrusel */}
+    <div className={cn("sponsor-strip relative overflow-hidden", className)}>
       <div
         className="flex gap-10 py-6 will-change-transform animate-[marquee_90s_linear_infinite] hover:[animation-play-state:paused]"
         style={{ width: "max-content" }}
@@ -26,7 +21,7 @@ export default function SponsorCarousel({
         {loop.map((s, i) => (
           <div
             key={`${s.id}-${i}`}
-            className="flex items-center gap-3 min-w-[220px] h-16 rounded-md border border-brand-navy/10 dark:border-white/10 bg-white dark:bg-white/[0.04] px-5 hover:bg-white/[0.08] transition"
+            className="flex items-center gap-3 shrink-0 h-16 px-4"
             title={s.name}
           >
             {/* Logo (solo si lo tenemos), sobre fondo blanco para que se vea */}
@@ -35,14 +30,14 @@ export default function SponsorCarousel({
                 <img
                   src={s.logo}
                   alt={s.name}
-                  className="max-h-7 w-auto max-w-[110px] object-contain"
+                  className="max-h-10 w-auto max-w-[110px] object-contain"
                   loading="lazy"
                 />
               </span>
             )}
 
-            {/* Nombre */}
-            <span className="text-sm text-brand-navy/75 dark:text-white/80 font-medium whitespace-nowrap">
+            {/* Mantener el nombre visible si falta el logotipo. */}
+            <span className={s.logo ? "sr-only" : "whitespace-nowrap font-medium"}>
               {s.name}
             </span>
           </div>

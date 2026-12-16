@@ -1,6 +1,7 @@
 // Home — Server Component. La clasificación y los líderes de anotación se
 // traen en vivo desde Cloob.
 
+import { clubAccent } from "@/lib/identity";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import MatchCard from "@/components/MatchCard";
@@ -12,6 +13,7 @@ import { CardSection } from "@/components/ui/Card";
 import { recentResults, nextGames, media, weekly, teamByName } from "@/lib/data";
 import {
   getStandings,
+  getTopScorers,
   getPlayerProfile,
   getMatches,
   getUpcomingMatches,
@@ -29,7 +31,7 @@ export const revalidate = 60;
 export default async function HomePage() {
   // Datos en vivo desde Cloob (con degradación elegante si no hay datos).
   const mvpPicks = weekly.mvp?.jugadores ?? [];
-  const [standings, mvpProfiles, cloobUpcoming, cloobResults, photos, cloobAll] =
+  const [standings, mvpProfiles, cloobUpcoming, cloobResults, photos, cloobAll, scorers] =
     await Promise.all([
       getStandings(),
       Promise.all(mvpPicks.map((j) => getPlayerProfile(j.id).catch(() => null))),
@@ -37,12 +39,13 @@ export default async function HomePage() {
       getRecentResults(3),
       getPlayerPhotoMap(),
       getMatches(),
+      getTopScorers(3).catch(() => []),
     ]);
 
   // Patrocinadores en vivo (gestionados desde /admin).
   const sponsors = await getPublicSponsors(60);
   // Con la temporada cerrada, la clasificación final (campeón primero).
-  const topStandings = withFinalOrder(standings).slice(0, 4);
+  const topStandings = withFinalOrder(standings);
 
   // Si Cloob no devuelve la ficha de alguno, ese se queda fuera en vez
   // de pintar un hueco; los demás conservan su puesto.
@@ -82,189 +85,111 @@ export default async function HomePage() {
       ? cloobResults.map(fromCloob)
       : recentResults(3).map(fromLocal);
 
+
+  const featured = weekly.portada?.final;
+  const semis = featured && isFinalStandings
+    ? recent.filter(g => g.week == null && ![g.home.name, g.away.name].every(name =>
+        [featured.champion, featured.opponent].some(n => n.toLowerCase() === name.toLowerCase())))
+    : [];
+  const games = semis.length === 2 ? semis : recent;
+  const hasWeekly = weekly.mvp || weekly.resultados || weekly.tickets.enInicio !== false;
+
   return (
     <>
-      {/* El aviso EN VIVO del Hero se enciende con playOfTheWeek.enVivo
-          en data/media.json: true mientras dura la transmisión. */}
       <Hero live={media.playOfTheWeek.enVivo ? media.playOfTheWeek : null} />
+      {weekly.portada && <Portada data={weekly.portada} />}
 
-      <div className="container-page">
-        {/* Portada del momento, debajo de la presentación de la liga. */}
-        {weekly.portada && (
-          <div className="pt-10">
-            <Portada data={weekly.portada} />
-          </div>
+      <div className="container-page home-content">
+        {hasWeekly && (
+          <CardSection title="Lo último">
+            {weekly.mvp && <MvpRace data={weekly.mvp} candidates={mvpCandidates} />}
+            {weekly.tickets.enInicio !== false && (
+              <a className="mb-5 block" href={weekly.tickets.url} target="_blank" rel="noopener noreferrer">
+                <img src={weekly.tickets.image} alt={weekly.tickets.label} className="w-full" />
+                <div className="flex flex-wrap justify-between items-center gap-3 py-4">
+                  <div><h3 className="h-display text-2xl">{weekly.tickets.label}</h3><p>{weekly.tickets.note}</p></div>
+                  <span className="btn-primary">Comprar en Ticketplus →</span>
+                </div>
+              </a>
+            )}
+            {weekly.resultados && <ResultsCard data={weekly.resultados} />}
+          </CardSection>
         )}
 
-        {/* Lo último: la carrera por el MVP, el resumen de la jornada y
-            los boletos de la siguiente cuando estén a la venta. Se editan
-            en data/weekly.json, sin tocar código. */}
-        <CardSection title="LO ÚLTIMO">
-          {weekly.mvp && <MvpRace data={weekly.mvp} candidates={mvpCandidates} />}
-
-          {/* Boletos del próximo partido. El arte lleva dentro los cruces
-              y los horarios, así que se muestra entero en vez de recortado
-              como fondo de tarjeta. Con enInicio en false la tarjeta se
-              retira al acabar la venta; el botón Tickets del menú sigue. */}
-          {weekly.tickets.enInicio !== false && (
-            <a
-              href={weekly.tickets.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group mb-5 block overflow-hidden rounded-2xl border border-brand-navy/10 bg-white transition-colors hover:border-brand-gold-600/50 dark:border-white/10 dark:bg-black/40 dark:hover:border-brand-gold/40"
-            >
-              <img
-                src={weekly.tickets.image}
-                alt={weekly.tickets.label}
-                className="w-full"
-              />
-
-              <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
-                <div className="min-w-0">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white">
-                    🎟️ BOLETOS
-                  </span>
-                  <h3 className="mt-2 h-display text-2xl text-brand-navy dark:text-white">
-                    {weekly.tickets.label}
-                  </h3>
-                  <p className="mt-1 text-sm text-brand-navy/70 dark:text-white/70">
-                    {weekly.tickets.note}
-                  </p>
-                </div>
-
-                <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand-navy/[0.06] px-4 py-2 text-sm text-brand-navy transition-colors group-hover:bg-brand-gold-600/20 dark:bg-white/10 dark:text-white dark:group-hover:bg-brand-gold/20">
-                  Comprar en Ticketplus
-                  <span aria-hidden="true">→</span>
-                </span>
-              </div>
-            </a>
+        {upcoming.length > 0 && (
+          <CardSection title="Próximos partidos" action={<Link href="/schedule">Calendario →</Link>}>
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {upcoming.map(g => <MatchCard key={g.id} game={g} />)}
+            </div>
+          </CardSection>
+        )}
+        <div className="home-sports">
+          {games.length > 0 && (
+            <CardSection title={semis.length === 2 ? "Semifinales" : "Resultados"} action={<Link href="/schedule">Calendario →</Link>}>
+              {games.map(g => {
+                if (g.forfeit || g.home.score == null || g.away.score == null) return <MatchCard key={g.id} game={g} />;
+                const [a, b] = g.away.score > g.home.score ? [g.away, g.home] : [g.home, g.away];
+                return (
+                  <Link key={g.id} className="home-game" href="/schedule">
+                    <b style={{borderColor: clubAccent(a.team?.id)}}>{a.team?.name ?? a.name}</b>
+                    <strong>{a.score}</strong><span>–</span><strong>{b.score}</strong>
+                    <span>{b.team?.name ?? b.name}</span>
+                  </Link>
+                );
+              })}
+            </CardSection>
           )}
+          {scorers.length > 0 && (
+            <CardSection title="Líderes de anotación" action={<Link href="/stats">Estadísticas →</Link>}>
+              {scorers.map((p,i) => (
+                <Link href={"/players/" + p.playerId} key={p.playerId} className="leader-row">
+                  <span>{i+1}</span><b>{p.playerName}</b><span>{p.clubName}</span>
+                  <strong>{p.totalPoints}</strong><small>PTS</small>
+                </Link>
+              ))}
+            </CardSection>
+          )}
+        </div>
 
-          {weekly.resultados && <ResultsCard data={weekly.resultados} />}
-        </CardSection>
+        {topStandings.length > 0 && (
+          <CardSection title={isFinalStandings ? "Clasificación final" : "Clasificación"}
+            action={<Link href="/stats">Ver estadísticas →</Link>}>
+            <div className="table-scroll">
+              <table className="home-table">
+                <thead><tr><th>#</th><th>Equipo</th><th>Récord</th><th title="Puntos a favor">PF</th><th title="Puntos en contra">PC</th><th>DIF</th></tr></thead>
+                <tbody>
+                  {topStandings.map(t => {
+                    const local = teamByName(t.name);
+                    const label = <><TeamLogo name={t.name} team={local} className="h-8 w-8" />{local?.name ?? t.name}</>;
+                    return <tr key={t.name}>
+                      <td>{t.position}</td>
+                      <th scope="row">
+                        <div className="home-club">
+                          {local ? <Link href={"/teams/" + local.id}>{label}</Link> : label}
+                          {t.titulo && <small>{t.titulo}</small>}
+                        </div>
+                      </th>
+                      <td>{t.won}-{t.lost}{t.drawn ? "-" + t.drawn : ""}</td>
+                      <td>{t.pf}</td><td>{t.pc}</td><td>{t.pf > t.pc ? "+" : ""}{t.pf - t.pc}</td>
+                    </tr>;
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </CardSection>
+        )}
 
-        {/* La nota de prensa más reciente; el resto, en /media. */}
         {weekly.news && weekly.news.length > 0 && (
-          <CardSection
-            title="NOTICIAS"
-            action={
-              <Link href="/media" className="text-sm text-brand-gold-700 dark:text-brand-gold-300 hover:text-brand-gold-700 hover:dark:text-brand-gold-500">
-                Más en Media →
-              </Link>
-            }
-          >
+          <CardSection title="Prensa" action={<Link href="/media">Ver noticias →</Link>}>
             <NewsCard news={weekly.news[0]} />
           </CardSection>
         )}
 
-        {/* Sin "Lo mejor del momento": el reproductor incrustado de
-            YouTube salía bloqueado ("Vídeo no disponible") porque el
-            audio del live tiene una reclamación de derechos que impide
-            verlo fuera de YouTube. El aviso EN VIVO del Hero no depende
-            de esto: enlaza al vídeo en YouTube, donde sí se ve. El
-            destacado sigue en /media. */}
-
-        {/* Últimos resultados — EN VIVO desde Cloob (respaldo: schedule.json) */}
-        {recent.length > 0 && (
-          <CardSection
-            title="ÚLTIMOS RESULTADOS"
-            action={
-              <Link href="/schedule" className="text-sm text-brand-gold-700 dark:text-brand-gold-300 hover:text-brand-gold-700 hover:dark:text-brand-gold-500">
-                Calendario completo →
-              </Link>
-            }
-          >
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {recent.map((g) => (
-                <MatchCard key={g.id} game={g} />
-              ))}
-            </div>
+        {sponsors.length > 0 && (
+          <CardSection title="Patrocinadores" action={<Link href="/sponsors">Ver todos →</Link>}>
+            <SponsorCarousel sponsors={sponsors} />
           </CardSection>
         )}
-
-        {/* Próximos partidos — EN VIVO desde Cloob (respaldo: schedule.json) */}
-        {upcoming.length > 0 && (
-          <CardSection
-            title="PRÓXIMOS PARTIDOS"
-            action={
-              <Link href="/schedule" className="text-sm text-brand-gold-700 dark:text-brand-gold-300 hover:text-brand-gold-700 hover:dark:text-brand-gold-500">
-                Calendario completo →
-              </Link>
-            }
-          >
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {upcoming.map((g) => (
-                <MatchCard key={g.id} game={g} />
-              ))}
-            </div>
-          </CardSection>
-        )}
-
-        {/* Standings — EN VIVO desde Cloob */}
-        {topStandings.length > 0 && (
-          <CardSection
-            title={isFinalStandings ? "CLASIFICACIÓN FINAL" : "CLASIFICACIÓN"}
-            action={
-              <Link href="/stats" className="text-sm text-brand-gold-700 dark:text-brand-gold-300 hover:text-brand-gold-700 hover:dark:text-brand-gold-500">
-                Clasificación completa →
-              </Link>
-            }
-          >
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {topStandings.map((t) => {
-                const local = teamByName(t.name);
-                const inner = (
-                  <>
-                    <span className="w-6 shrink-0 font-display text-3xl text-brand-gold-700 dark:text-brand-gold-300">
-                      {t.position}
-                    </span>
-                    <TeamLogo name={t.name} team={local} className="h-11 w-11" />
-                    <div className="min-w-0">
-                      <div className="h-display truncate text-brand-navy dark:text-white">
-                        {local?.name ?? t.name}
-                      </div>
-                      {t.titulo && (
-                        <div className="text-xs font-semibold uppercase tracking-wider text-brand-gold-700 dark:text-brand-gold-300">
-                          {t.titulo === "Campeón" ? "🏆 " : ""}
-                          {t.titulo}
-                        </div>
-                      )}
-                      <div className="text-xs text-brand-navy/60 dark:text-white/60">
-                        {t.won}-{t.lost}
-                        {t.drawn ? `-${t.drawn}` : ""} · PF {t.pf}
-                      </div>
-                    </div>
-                  </>
-                );
-                return local ? (
-                  <Link
-                    key={t.name}
-                    href={`/teams/${local.id}`}
-                    className="card card-hover flex items-center gap-3 p-5"
-                  >
-                    {inner}
-                  </Link>
-                ) : (
-                  <div key={t.name} className="card flex items-center gap-3 p-5">
-                    {inner}
-                  </div>
-                );
-              })}
-            </div>
-          </CardSection>
-        )}
-
-        {/* Sponsors */}
-        <CardSection
-          title="PATROCINADORES"
-          action={
-            <Link href="/sponsors" className="text-sm text-brand-gold-700 dark:text-brand-gold-300 hover:text-brand-gold-700 hover:dark:text-brand-gold-500">
-              Patrocinadores →
-            </Link>
-          }
-        >
-          <SponsorCarousel sponsors={sponsors} />
-        </CardSection>
       </div>
     </>
   );

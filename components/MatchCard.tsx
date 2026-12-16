@@ -27,8 +27,8 @@ export default function MatchCard({ game }: { game: UiGame }) {
   return (
     <article
       className={cn(
-        "card card-hover animate-fade-up p-5",
-        isLive && "border-brand-red/50 shadow-glow",
+        "match-sheet",
+        isLive && "is-live",
       )}
     >
       <div className="mb-3 flex items-center justify-between gap-2">
@@ -40,7 +40,7 @@ export default function MatchCard({ game }: { game: UiGame }) {
             EN VIVO
           </span>
         ) : isFinal ? (
-          <Badge variant="success">{tied ? "Empate" : "Final"}</Badge>
+          <Badge variant="muted">{tied ? "Empate" : "Final"}</Badge>
         ) : (
           <span className="text-xs text-brand-navy/60 dark:text-white/60">
             {game.date ? formatGameDate(game.date.toISOString()) : "Por definir"}
@@ -74,7 +74,7 @@ function Row({
   showScore?: boolean;
 }) {
   return (
-    <div className={cn("flex items-center gap-3", dimmed && "opacity-60")}>
+    <div className={cn("flex items-center gap-3", dimmed && "opacity-75")}>
       <TeamLogo name={side.name} team={side.team} className="h-10 w-10" />
       <div className="min-w-0 flex-1">
         <div className="text-[10px] uppercase tracking-wider text-brand-navy/50 dark:text-white/40">
@@ -82,7 +82,7 @@ function Row({
         </div>
         <div
           className={cn(
-            "truncate font-display text-base text-brand-navy dark:text-white",
+            "truncate font-bold text-base text-brand-navy dark:text-white",
             winner && "text-brand-gold-700 dark:text-brand-gold-300",
           )}
         >

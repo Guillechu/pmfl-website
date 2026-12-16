@@ -183,7 +183,7 @@ export default function GalleryAccordion({ albums }: { albums: AlbumView[] }) {
                     {album.photos.map((img, i) => (
                       <div
                         key={img.id}
-                        className="group relative mb-4 overflow-hidden rounded-lg border border-brand-navy/10 dark:border-white/10"
+                        className="group relative mb-4 overflow-hidden"
                       >
                         <button
                           onClick={() => setActive({ slug: album.slug, index: i })}

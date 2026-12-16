@@ -85,7 +85,7 @@ const REGLAS = [
 
 export default function AboutPage() {
   return (
-    <div className="container-page py-12">
+    <div className="container-page public-page about-page">
       <header className="mb-10 max-w-3xl">
         <p className="text-xs uppercase tracking-widest text-brand-gold-700 dark:text-brand-gold-300">
           La liga

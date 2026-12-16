@@ -31,7 +31,7 @@ export default function TeamLogo({
   name,
   team,
   className = "h-10 w-10",
-  rounded = "rounded-lg",
+  rounded = "rounded-sm",
 }: {
   /** Nombre del equipo (el de Cloob sirve). */
   name: string;
@@ -63,7 +63,7 @@ export default function TeamLogo({
     return (
       <div
         className={cn(
-          "relative shrink-0 overflow-hidden border border-brand-navy/10 dark:border-white/10 bg-brand-navy/[0.04] dark:bg-white/5",
+          "relative shrink-0 overflow-hidden",
           rounded,
           className,
         )}
@@ -73,7 +73,7 @@ export default function TeamLogo({
           alt={`Escudo de ${resolved.name}`}
           fill
           sizes="64px"
-          className="object-contain p-1"
+          className="object-contain"
         />
       </div>
     );

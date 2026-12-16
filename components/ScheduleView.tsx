@@ -56,11 +56,14 @@ export default function ScheduleView({ games }: { games: UiGame[] }) {
     });
   }, [games, weekFilter, teamFilter, onlyUpcoming]);
 
-  const grouped = useMemo(() => groupByWeek(filtered), [filtered]);
+  const grouped = useMemo(() => {
+    const groups = groupByWeek(filtered);
+    return filtered.every(g => g.state === "final") ? groups.reverse() : groups;
+  }, [filtered]);
 
   return (
     <>
-      <div className="card mb-6 flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
+      <div className="schedule-tools mb-6 flex flex-col gap-3 py-4 sm:flex-row sm:items-center">
         <select
           value={weekFilter}
           onChange={(e) => setWeekFilter(e.target.value)}

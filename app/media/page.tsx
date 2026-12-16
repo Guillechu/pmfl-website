@@ -36,13 +36,13 @@ export default async function MediaPage() {
   });
 
   return (
-    <div className="container-page py-12">
+    <div className="container-page public-page media-page">
       <header className="mb-8">
         <p className="text-xs uppercase tracking-widest text-brand-gold-700 dark:text-brand-gold-300">
-          Watch
+          PMFL
         </p>
         <h1 className="h-display text-4xl md:text-5xl text-brand-navy dark:text-white">
-          Media
+          Videos y noticias
         </h1>
         <p className="mt-2 text-brand-navy/70 dark:text-white/70 max-w-2xl">
           Los mejores momentos, noticias, jugadas destacadas y contenido
@@ -57,7 +57,7 @@ export default async function MediaPage() {
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="h-display text-2xl text-brand-navy dark:text-white">
-              Vídeos
+              Partidos
             </h2>
             <p className="mt-1 text-sm text-brand-navy/60 dark:text-white/60">
               Partidos completos del canal oficial, por jornada.
@@ -75,7 +75,7 @@ export default async function MediaPage() {
           <h2 className="h-display text-2xl text-brand-navy dark:text-white">
             Últimas Noticias
           </h2>
-          <Badge variant="gold">Nuevo</Badge>
+
         </div>
 
         <div className="space-y-5">

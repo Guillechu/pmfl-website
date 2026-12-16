@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 /**
- * Selector de apariencia, fijo abajo a la derecha.
+ * Selector de apariencia del menú.
  *
  * El tema vive en la clase "dark" de <html>, que es lo que mira Tailwind.
  * La elección se guarda en localStorage y la aplica un script en <head>
@@ -66,7 +66,7 @@ export default function ThemeToggle() {
 
   return (
     <div
-      className="fixed bottom-4 right-4 z-50 flex items-center gap-1 rounded-full border border-brand-navy/10 bg-white/90 p-1 shadow-card backdrop-blur-md dark:border-white/15 dark:bg-brand-navy-800/90"
+      className="flex items-center gap-1"
       role="group"
       aria-label="Apariencia del sitio"
     >

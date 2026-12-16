@@ -50,7 +50,7 @@ export function CardSection({
   className?: string;
 }) {
   return (
-    <section className={cn("py-10", className)}>
+    <section className={cn("league-section", className)}>
       <div className="flex items-end justify-between mb-5">
         <h2 className="h-display text-2xl md:text-3xl text-brand-navy dark:text-white">{title}</h2>
         {action}
