@@ -400,3 +400,19 @@ a.partner-tile h3::after {content:" ↗";color:#c8102e}
   .tile-mark {transition:none}
   .public-page *,.home-content * {animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* Las fichas deben respetar el ancho disponible incluso con nombres largos. */
+:is(.contact-page,.stats-page) .grid > .card {min-width:0}
+.contact-page .card.flex .truncate,.stats-page ol .truncate,.stats-page h4.truncate {
+  white-space:normal;overflow-wrap:anywhere;overflow:visible
+}
+.contact-page form label {font-size:14px;font-weight:600;color:var(--ink)}
+.contact-page form :is(input,textarea) {font-size:16px;border-color:var(--rule);background:var(--paper)}
+.contact-page form :is(input,textarea):focus {border-color:var(--ink);outline:2px solid var(--ink);outline-offset:1px}
+@media(max-width:440px){
+  .contact-page section .card.flex {gap:10px;padding:14px 12px}
+  .contact-page section .card.flex > :is(:first-child,:last-child) {height:42px;width:42px}
+  .stats-page .card.p-4 {padding-inline:12px}
+  .stats-page .card ol li {gap:7px}
+  .stats-page .card ol .text-sm {font-size:13px}
+}
