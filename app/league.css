@@ -27,10 +27,12 @@ html {scroll-padding-top:6rem}
 :focus-visible {outline:3px solid #458ada;outline-offset:3px}
 .mast {position:sticky;z-index:55;top:0;background:var(--paper);border-bottom:1px solid var(--rule)}
 .mast-row,.mast-main,.mast-short,.mast-country,.mast-toggle {display:flex;align-items:center}
-.mast-row {position:relative;gap:clamp(16px,2.8vw,46px);height:78px}
+.mast-row {position:relative;gap:clamp(14px,calc(4vw - 24px),28px);height:78px}
 .mast-logo {width:84px;height:63px}
-.mast-main,.mast-short {font-weight:700;font-size:clamp(14px,1.25vw,16px);gap:clamp(16px,2.3vw,38px);height:100%}
-.mast-short,.mast-mobile {display:none}
+.mast-main,.mast-short {font-weight:700;font-size:clamp(14px,1.22vw,15.5px);gap:clamp(14px,calc(3vw - 14px),24px);height:100%;white-space:nowrap}
+.mast-short,.mast-mobile,.league-shortcuts {display:none}
+.mast-main {flex:1;justify-content:space-between}
+.mast .mast-tickets ~ .mast-country {display:none}
 .mast-main a,.mast-short a {display:flex;height:100%;align-items:center;position:relative}
 .mast-main a[aria-current]::after,.mast-short a[aria-current]::after {
   content:"";height:5px;position:absolute;inset:auto 0 0;background:var(--signal)
@@ -40,25 +42,36 @@ html {scroll-padding-top:6rem}
 .mast-country {margin-left:auto;gap:.75rem;letter-spacing:.1em;font-size:.78rem;font-weight:700;text-transform:uppercase}
 .mast-toggle {gap:.6rem;min-height:44px;font-weight:700;white-space:nowrap}
 .mast-drawer {
-  position:absolute;right:1rem;top:100%;background:var(--paper);border:1px solid var(--rule);
+  position:absolute;z-index:1;right:1rem;top:100%;background:var(--paper);border:1px solid var(--rule);
   padding:1.2rem;width:min(375px,calc(100% - 2rem));max-height:calc(100dvh - 78px);overflow:auto;
   box-shadow:0 14px 32px #0618311a
 }
 .mast-drawer nav {margin-top:.75rem}
 .mast-drawer nav a {display:block;padding:.72rem 0;font-size:.94rem;border-bottom:1px solid var(--rule);font-weight:600}
 .mast-drawer nav [aria-current] {color:var(--signal)}
-@media(max-width:1110px){
+@media(max-width:1259px){
   .mast-country {display:none}
   .mast-toggle {margin-left:auto}
 }
+@media(min-width:960px) and (max-width:1139px){
+  .mast-toggle span,.mast .mast-tickets {display:none}
+  .mast-logo {width:72px}
+  .mast-toggle {width:36px;justify-content:center}
+}
 @media(max-width:959px){
-  .mast-row {height:64px;justify-content:space-between;gap:.5rem}
+  html {scroll-padding-top:118px}
+  .mast-row {height:62px;justify-content:space-between;gap:.5rem}
+  .league-shortcuts {display:flex;justify-content:center;background:#0a203c;color:#fff}
+  .league-shortcuts a {display:flex;align-items:center;justify-content:center;position:relative;
+    font-weight:600;font-size:clamp(12px,3.45vw,14px);min-height:42px;padding-inline:clamp(9px,4.1vw,34px)}
+  .league-shortcuts a:is(:hover,[aria-current]) {color:#ffda72}
+  .league-shortcuts a[aria-current]::after {content:"";position:absolute;inset:auto 12% 0;height:3px;background:#f5c554}
   .mast-logo {width:60px;height:44px}
   .mast-toggle {margin:0;justify-content:center;width:40px}
   .mast-short {display:flex;gap:clamp(14px,5vw,36px);font-size:clamp(12px,3.5vw,15px)}
   .mast-mobile {display:block}
   .mast-main,.mast-toggle span,.mast .mast-tickets {display:none}
-  .mast-drawer {width:100%;right:0;max-height:calc(100dvh - 64px)}
+  .mast-drawer {width:100%;right:0;max-height:calc(100dvh - 62px)}
 }
 
 /* El bloque institucional precede a la noticia de cada jornada. */
@@ -159,8 +172,79 @@ html {scroll-padding-top:6rem}
 .leader-row {grid-template-columns:1.5em 1.5fr 1fr auto auto;min-height:54px;font-size:clamp(15px,1.3vw,19px)}
 .leader-row span,.leader-row small {font-size:.88em;color:var(--copy);font-weight:600}
 .leader-row strong {font-size:1.35em}
-.sponsor-strip {mask-image:linear-gradient(to right,transparent,black 6%,black 94%,transparent)}
-.home-content .sponsor-strip {padding-block:10px}
+/* Patrocinadores, alianzas y colaboradores de equipos */
+.partner-ribbon {display:flex;align-items:center;gap:14px;padding:22px 0}
+.sponsor-strip {min-width:0;flex:1;overflow:hidden}
+.partner-track {display:flex;width:max-content;animation:partners linear infinite}
+.partner-track ul {display:flex}
+.partner-track li {
+  display:flex;align-items:center;gap:14px;padding:0 clamp(16px,2vw,32px);
+  border-right:1px solid var(--rule);min-height:68px;font-size:14px;font-weight:600
+}
+.partner-track img {width:90px;height:64px;object-fit:contain;background:white;padding:4px;border-radius:3px}
+.partner-track span {max-width:145px;line-height:1.35}
+.partner-ribbon button {
+  flex:none;display:grid;place-items:center;width:42px;height:42px;
+  border:1px solid var(--rule);color:var(--ink);border-radius:50%
+}
+.partner-ribbon button:hover {background:var(--field);color:var(--signal)}
+.sponsor-strip:is(:hover,:focus-visible) .partner-track {animation-play-state:paused}
+@keyframes partners {to {transform:translateX(-50%)}}
+.partner-jumps {display:flex;align-items:center;gap:clamp(14px,3vw,40px);border-block:1px solid var(--rule);flex-wrap:wrap}
+.partner-jumps a {display:flex;align-items:baseline;gap:8px;font-size:14px;font-weight:700;padding:14px 0}
+.partner-jumps a:hover {color:var(--signal)}
+.partner-jumps span {font-size:.9em;color:var(--medal)}
+.partner-group {margin-top:clamp(28px,4vw,54px)}
+.partner-heading {
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:18px
+}
+.partner-heading p,.partner-heading>span {color:var(--copy);font-size:14px}
+.partner-heading>span {white-space:nowrap}
+.partner-heading h2 {margin-bottom:4px}
+.partner-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.primary-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+.partner-tile {
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:18px 12px 14px;text-align:center;border:1px solid var(--rule);
+  background:white;color:#0a203c;border-radius:4px;gap:12px
+}
+a.partner-tile:hover {border-color:var(--signal)}
+.partner-logo {height:74px;display:grid;place-items:center;width:100%;padding-inline:6px}
+.primary-grid .partner-logo {height:110px;padding-inline:12px}
+.partner-logo img {width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}
+.partner-logo {grid-template:100% / 100%}
+.partner-tile h3 {font-size:14px;line-height:1.32;font-weight:600;overflow-wrap:anywhere}
+a.partner-tile h3::after {content:" ↗";color:#c8102e}
+.partner-invite {
+  display:flex;justify-content:space-between;align-items:center;gap:24px;
+  margin-top:52px;padding:clamp(24px,4vw,54px);background:#0a203c;color:white;border-left:6px solid #f5c554
+}
+.partner-invite h2 {margin:10px 0}
+.partner-invite p:first-child {color:#f5c554;font-weight:700}
+.partner-invite p:last-child {max-width:670px;line-height:1.6;color:#d6e0ed}
+.partner-invite a {flex:none;min-height:46px}
+@media(max-width:959px){
+  .partner-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .partner-ribbon {padding-block:16px;gap:6px}
+  .partner-track li {padding-inline:12px;font-size:13px;gap:10px}
+  .partner-track img {width:76px;height:54px}
+  .partner-track span {max-width:118px}
+  .partner-jumps {justify-content:space-between;gap:0 8px}
+  .partner-jumps a {font-size:clamp(11px,3.1vw,13px);gap:4px}
+  .partner-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .partner-heading p,.partner-heading>span,.partner-tile h3 {font-size:13px}
+  .partner-tile {padding:14px 8px;gap:10px}
+  .partner-logo {height:60px}
+  .primary-grid .partner-logo {height:80px;padding-inline:6px}
+  .partner-invite {align-items:flex-start;flex-direction:column}
+  .sponsors-page>header h1 {font-size:clamp(30px,8vw,44px);max-width:15em}
+}
+@media(prefers-reduced-motion:reduce){
+  .partner-ribbon button,.partner-track [aria-hidden="true"] {display:none}
+}
 .league-footer {margin-top:4rem;background:#08182d;color:white;border-top:5px solid #c8102e}
 .league-footer a:hover {text-decoration:underline;text-underline-offset:4px}
 .league-footer h4 {letter-spacing:.045em;font-size:1.18rem}

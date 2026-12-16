@@ -13,9 +13,8 @@ const main = [
   ["/", "Inicio"], ["/schedule", "Calendario"], ["/teams", "Equipos"],
   ["/stats", "Estadísticas"], ["/media", "Videos"], ["/gallery", "Galería"],
 ];
-const more = [
-  ["/about", "Nosotros"], ["/about#reglas", "Reglamento"],
-  ["/sponsors", "Patrocinadores"], ["/contact", "Contacto"],
+const league = [
+  ["/about", "Nosotros"], ["/sponsors", "Patrocinadores"], ["/contact", "Contacto"],
 ];
 
 export default function Navbar() {
@@ -56,7 +55,7 @@ export default function Navbar() {
         <Link href="/" onClick={() => setOpen(false)} aria-label="PMFL · Inicio">
           <LeagueMark className="mast-logo" />
         </Link>
-        <nav className="mast-main" aria-label="Principal">{main.map(item)}</nav>
+        <nav className="mast-main" aria-label="Principal">{main.map(item)}{league.map(item)}</nav>
         <nav className="mast-short" aria-label="Accesos rápidos">{[main[1],main[3]].map(item)}</nav>
         {weekly.tickets.enInicio !== false && (
           <a className="btn-primary mast-tickets" href={weekly.tickets.url}
@@ -66,7 +65,7 @@ export default function Navbar() {
         <button type="button" ref={button} onClick={() => setOpen(!open)}
           aria-expanded={open} aria-label={open ? "Cerrar menú" : "Menú, búsqueda y apariencia"}
           aria-controls="league-menu" className="mast-toggle">
-          <span>La liga</span>
+          <span>Menú</span>
           <svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <path d={open ? "M5 5L19 19M5 19L19 5" : "M2 5H22M2 12H22M2 19H22"} />
           </svg>
@@ -77,8 +76,8 @@ export default function Navbar() {
           }}>
             <SearchBar />
             <nav aria-label="Menú de la liga">
-              <div className="mast-mobile">{main.map(item)}</div>
-              {more.map(item)}
+              <div className="mast-mobile">{main.map(item)}{league.map(item)}</div>
+              {item(["/about#reglas", "Reglamento"])}
               {weekly.tickets.enInicio !== false && (
                 <a href={weekly.tickets.url} target="_blank" rel="noopener noreferrer">Boletos · {weekly.tickets.label}</a>
               )}
@@ -87,6 +86,9 @@ export default function Navbar() {
           </div>
         )}
       </div>
+      <nav className="league-shortcuts" aria-label="La liga">
+        {league.map(item)}
+      </nav>
     </header>
   );
 }

@@ -186,7 +186,7 @@ export default async function HomePage() {
         )}
 
         {sponsors.length > 0 && (
-          <CardSection title="Patrocinadores" action={<Link href="/sponsors">Ver todos →</Link>}>
+          <CardSection title="Patrocinadores" action={<Link href="/sponsors">Ver todos ({sponsors.length}) →</Link>}>
             <SponsorCarousel sponsors={sponsors} />
           </CardSection>
         )}
