@@ -33,6 +33,7 @@ html {scroll-padding-top:6rem}
 .mast-short,.mast-mobile,.league-shortcuts {display:none}
 .mast-main {flex:1;justify-content:space-between}
 .mast .mast-tickets ~ .mast-country {display:none}
+.mast .mast-ticket-link {color:var(--signal);font-weight:800}
 .mast-main a,.mast-short a {display:flex;height:100%;align-items:center;position:relative}
 .mast-main a[aria-current]::after,.mast-short a[aria-current]::after {
   content:"";height:5px;position:absolute;inset:auto 0 0;background:var(--signal)
@@ -68,7 +69,7 @@ html {scroll-padding-top:6rem}
   .league-shortcuts a[aria-current]::after {content:"";position:absolute;inset:auto 12% 0;height:3px;background:#f5c554}
   .mast-logo {width:60px;height:44px}
   .mast-toggle {margin:0;justify-content:center;width:40px}
-  .mast-short {display:flex;gap:clamp(14px,5vw,36px);font-size:clamp(12px,3.5vw,15px)}
+  .mast-short {display:flex;gap:clamp(8px,3vw,25px);font-size:clamp(11px,3.25vw,15px)}
   .mast-mobile {display:block}
   .mast-main,.mast-toggle span,.mast .mast-tickets {display:none}
   .mast-drawer {width:100%;right:0;max-height:calc(100dvh - 62px)}

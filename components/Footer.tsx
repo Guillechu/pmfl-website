@@ -64,6 +64,7 @@ export default function Footer() {
           <ul className="space-y-2 text-sm text-brand-navy/70 dark:text-white/70">
             <li><Link href="/teams" className="hover:text-brand-navy hover:dark:text-white">Equipos</Link></li>
             <li><Link href="/stats" className="hover:text-brand-navy hover:dark:text-white">Estadísticas</Link></li>
+            <li><Link href="/tickets" className="hover:text-brand-navy hover:dark:text-white">Tickets</Link></li>
             <li><Link href="/schedule" className="hover:text-brand-navy hover:dark:text-white">Calendario</Link></li>
             <li><Link href="/news" className="hover:text-brand-navy hover:dark:text-white">Noticias</Link></li>
             <li><Link href="/media" className="hover:text-brand-navy hover:dark:text-white">Videos</Link></li>
@@ -76,8 +77,6 @@ export default function Footer() {
           <h4 className="h-display text-sm text-brand-navy dark:text-white mb-3">Liga</h4>
           <ul className="space-y-2 text-sm text-brand-navy/70 dark:text-white/70">
             <li><Link href="/about">Nosotros</Link></li>
-            <li><Link href="/sponsors" className="hover:text-brand-navy hover:dark:text-white">Patrocinadores</Link></li>
-            <li><Link href="/contact" className="hover:text-brand-navy hover:dark:text-white">Contacto</Link></li>
             {/* Acceso discreto para el equipo de fotografía (pide contraseña). */}
             <li><Link href="/adminfoto" className="text-brand-navy/55 dark:text-white/50 hover:text-brand-navy hover:dark:text-white">Área de fotógrafos</Link></li>
             <li><span className="text-brand-navy/55 dark:text-white/50">Avalado por la AFFP</span></li>

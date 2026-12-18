@@ -7,15 +7,14 @@ import LeagueMark from "./LeagueMark";
 import SearchBar from "./SearchBar";
 import ThemeToggle from "./ThemeToggle";
 import PanamaFlag from "./PanamaFlag";
-import weekly from "@/data/weekly.json";
 
 const main = [
   ["/", "Inicio"], ["/schedule", "Calendario"], ["/teams", "Equipos"],
   ["/stats", "Estadísticas"], ["/news", "Noticias"], ["/media", "Videos"], ["/gallery", "Galería"],
 ];
-const league = [
-  ["/about", "Nosotros"], ["/sponsors", "Patrocinadores"], ["/contact", "Contacto"],
-];
+const league = [["/about", "Nosotros"]];
+const menuOnly = [["/sponsors", "Patrocinadores"], ["/contact", "Contacto"]];
+const tickets = ["/tickets", "Tickets"];
 
 export default function Navbar() {
   const path = usePathname();
@@ -47,6 +46,7 @@ export default function Navbar() {
   function item([href, label]: string[]) {
     const active = path === href || (href !== "/" && path.startsWith(href + "/"));
     return <Link key={href} href={href} aria-current={active ? "page" : undefined}
+      className={href === "/tickets" ? "mast-ticket-link" : undefined}
       onClick={() => setOpen(false)}>{label}</Link>;
   }
   return (
@@ -55,12 +55,10 @@ export default function Navbar() {
         <Link href="/" onClick={() => setOpen(false)} aria-label="PMFL · Inicio">
           <LeagueMark className="mast-logo" />
         </Link>
-        <nav className="mast-main" aria-label="Principal">{main.map(item)}{league.map(item)}</nav>
-        <nav className="mast-short" aria-label="Accesos rápidos">{[main[1],main[3]].map(item)}</nav>
-        {weekly.tickets.enInicio !== false && (
-          <a className="btn-primary mast-tickets" href={weekly.tickets.url}
-            target="_blank" rel="noopener noreferrer">Boletos</a>
-        )}
+        <nav className="mast-main" aria-label="Principal">{main.map(item)}{league.map(item)}{item(tickets)}</nav>
+        <nav className="mast-short" aria-label="Accesos rápidos">
+          {main[1] && item(main[1])}{main[3] && item(main[3])}{item(tickets)}
+        </nav>
         <span className="mast-country"><PanamaFlag className="w-6 h-4" /> Panamá</span>
         <button type="button" ref={button} onClick={() => setOpen(!open)}
           aria-expanded={open} aria-label={open ? "Cerrar menú" : "Menú, búsqueda y apariencia"}
@@ -76,11 +74,9 @@ export default function Navbar() {
           }}>
             <SearchBar />
             <nav aria-label="Menú de la liga">
-              <div className="mast-mobile">{main.map(item)}{league.map(item)}</div>
+              <div className="mast-mobile">{main.map(item)}{league.map(item)}{item(tickets)}</div>
+              {menuOnly.map(item)}
               {item(["/about#reglas", "Reglamento"])}
-              {weekly.tickets.enInicio !== false && (
-                <a href={weekly.tickets.url} target="_blank" rel="noopener noreferrer">Boletos · {weekly.tickets.label}</a>
-              )}
             </nav>
             <div className="flex items-center justify-between pt-3 text-sm">Apariencia <ThemeToggle /></div>
           </div>
