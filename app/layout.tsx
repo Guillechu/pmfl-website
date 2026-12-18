@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PublicAnalytics from "@/components/PublicAnalytics";
 import "./league.css";
 
 export const metadata: Metadata = {
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Navbar />
         <main id="contenido" className="min-h-[calc(100vh-200px)]">{children}</main>
         <Footer />
+        {process.env.VERCEL_ENV === "production" && process.env.PMFL_ANALYTICS_COLLECTION === "1" && <PublicAnalytics />}
       </body>
     </html>
   );
