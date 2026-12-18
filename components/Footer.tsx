@@ -65,6 +65,7 @@ export default function Footer() {
             <li><Link href="/teams" className="hover:text-brand-navy hover:dark:text-white">Equipos</Link></li>
             <li><Link href="/stats" className="hover:text-brand-navy hover:dark:text-white">Estadísticas</Link></li>
             <li><Link href="/schedule" className="hover:text-brand-navy hover:dark:text-white">Calendario</Link></li>
+            <li><Link href="/news" className="hover:text-brand-navy hover:dark:text-white">Noticias</Link></li>
             <li><Link href="/media" className="hover:text-brand-navy hover:dark:text-white">Videos</Link></li>
             <li><Link href="/gallery" className="hover:text-brand-navy hover:dark:text-white">Galería</Link></li>
           </ul>

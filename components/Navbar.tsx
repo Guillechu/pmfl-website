@@ -11,7 +11,7 @@ import weekly from "@/data/weekly.json";
 
 const main = [
   ["/", "Inicio"], ["/schedule", "Calendario"], ["/teams", "Equipos"],
-  ["/stats", "Estadísticas"], ["/media", "Videos"], ["/gallery", "Galería"],
+  ["/stats", "Estadísticas"], ["/news", "Noticias"], ["/media", "Videos"], ["/gallery", "Galería"],
 ];
 const league = [
   ["/about", "Nosotros"], ["/sponsors", "Patrocinadores"], ["/contact", "Contacto"],

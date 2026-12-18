@@ -8,7 +8,7 @@ import MatchCard from "@/components/MatchCard";
 import SponsorCarousel from "@/components/SponsorCarousel";
 import ResultsCard from "@/components/ResultsCard";
 import Portada from "@/components/Portada";
-import NewsCard from "@/components/NewsCard";
+import NewsFeature from "@/components/NewsFeature";
 import { CardSection } from "@/components/ui/Card";
 import { recentResults, nextGames, media, weekly, teamByName } from "@/lib/data";
 import {
@@ -97,9 +97,12 @@ export default async function HomePage() {
   return (
     <>
       <Hero live={media.playOfTheWeek.enVivo ? media.playOfTheWeek : null} />
-      {weekly.portada && <Portada data={weekly.portada} />}
+      {weekly.portada && !weekly.portada.final && <Portada data={weekly.portada} />}
 
       <div className="container-page home-content">
+        <CardSection title="Noticias" action={<Link href="/news">Todas las noticias →</Link>}>
+          <NewsFeature showArchiveLink />
+        </CardSection>
         {hasWeekly && (
           <CardSection title="Lo último">
             {weekly.mvp && <MvpRace data={weekly.mvp} candidates={mvpCandidates} />}
@@ -176,12 +179,6 @@ export default async function HomePage() {
                 </tbody>
               </table>
             </div>
-          </CardSection>
-        )}
-
-        {weekly.news && weekly.news.length > 0 && (
-          <CardSection title="Prensa" action={<Link href="/media">Ver noticias →</Link>}>
-            <NewsCard news={weekly.news[0]} />
           </CardSection>
         )}
 

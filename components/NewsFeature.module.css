@@ -1,0 +1,73 @@
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, .62fr);
+  color: #fff;
+  background: #0a203c;
+  border-top: 4px solid #c8102e;
+}
+.copy {
+  padding: clamp(24px, 5vw, 68px);
+  align-self: center;
+}
+.kicker {
+  color: #f5c554;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.kicker span { padding-inline: .45em; }
+.headline {
+  margin-block: .5em .4em;
+  max-width: 18ch;
+  font-family: var(--headline);
+  font-size: clamp(2.15rem, 4.5vw, 4rem);
+  line-height: 1.04;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.summary { color: #dbe6f2; max-width: 45ch; line-height: 1.6; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem 1.4rem; margin-top: 1.35rem; }
+.actions a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  font-weight: 700;
+  font-size: .9rem;
+}
+.actions a:hover { color: #f5c554; }
+.screen {
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 3vw, 32px);
+  background: radial-gradient(ellipse at center, #1c3550, #07172c 75%);
+  min-width: 0;
+}
+.player {
+  display: block;
+  width: min(100%, 242px);
+  height: auto;
+  aspect-ratio: 658 / 1120;
+  background: #070e18;
+  box-shadow: 0 10px 30px #0006;
+}
+.archive {
+  display: grid;
+  grid-template-columns: 126px minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.75rem, 3vw, 1.5rem);
+  padding: clamp(.75rem, 3vw, 1.5rem);
+  border-left: 4px solid var(--signal);
+  background: var(--field);
+}
+.archiveImage { width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: cover; }
+.archiveLinks { display:flex; flex-wrap:wrap; gap: .25rem 1rem; margin-top:.45rem; }
+.archiveLinks a { font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: .24em; }
+@media (max-width: 640px) {
+  .feature { grid-template-columns: 1fr; }
+  .copy { padding-bottom: 16px; }
+  .archive { grid-template-columns: 78px minmax(0, 1fr); }
+}
